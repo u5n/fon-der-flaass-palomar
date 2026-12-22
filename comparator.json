@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FDFRecord.exact_counts",
+    "FDFRecord.cyclic_attainment",
+    "FDFRecord.covers_four",
+    "FDFRecord.density",
+    "FDFRecord.distinct_orientations",
+    "FDFRecord.distinct_triples",
+    "FDFRecord.move_preserves",
+    "FDFRecord.balance_in_two",
+    "FDFRecord.two_needed"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

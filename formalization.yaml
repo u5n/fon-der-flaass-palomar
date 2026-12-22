@@ -1,0 +1,162 @@
+version: v0.4
+project:
+  name: "Exact Fon-Der-Flaass bounds at every order and balanced representations of extremizers"
+  description: >-
+    A loopless oriented graph with no induced directed four-cycle defines
+    a triple system H by taking the triples with an isolated vertex or a
+    vertex of out-degree two. Every four vertices contain an edge of H.
+    Among these systems, the minimum number of edges at orders 3n, 3n+1
+    and 3n+2 is respectively n(n−1)(2n−1), n²(2n−1) and n²(2n+1).
+    Balanced cyclic tripartite orientations attain these values. The
+    density is at least 4/9 − ε for N ≥ 2 + ⌈2/(3ε)⌉ and every real ε > 0.
+    Nonisomorphic extremal orientations exist for every N ≥ 4, and their
+    triple systems can be nonisomorphic for every N ≥ 9. If N ≥ 7 and
+    the underlying graph of an extremizer is complete multipartite, at
+    most two single-vertex transfers give a balanced tripartite
+    representation with the same labelled triples. Two can be necessary
+    at N = 7. The minimum concerns the Fon-Der-Flaass family only.
+  authors: ["Haozun Huang"]
+  responsible_maintainers: ["Haozun Huang"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C35", "05C65", "05C20"]
+sources:
+  - title: "Exact Fon-Der-Flaass Bounds at Every Order: Attainment, Stability, and Extremal Structure"
+    authors: ["Haozun Huang"]
+    id: "https://github.com/u5n/fon-der-flaass-conjecture/blob/0e6bb49e74f890a1c7eb84634c726508e9dc8714/paper/main.tex"
+    type: paper
+    relationship: formalizes
+    location: "Version 2.2.1, Section 1, Theorem 1.1, Corollary 1.2, Proposition 9.1 and Theorem 9.6."
+    note: >-
+      The manuscript and the Lean development evolved together. The selected
+      results include the covering property and the explicit real-error
+      consequence of Corollary 1.2. The exact source is pinned above.
+      Project DOI 10.5281/zenodo.25297850 refers to the version series.
+  - title: "Method for construction of (3,4)-graphs"
+    authors: ["D. G. Fon-Der-Flaass"]
+    id: "https://www.mathnet.ru/eng/mzm4244"
+    type: paper
+    relationship: adapts
+    location: "Mat. Zametki 44 (1988), 546–550, conditions T1 and T2, Theorems 1 and 2 and Section 3."
+    note: >-
+      Source of the construction and the finite question. We reverse all
+      arcs to switch from in-degree to out-degree. The covering implication
+      is included here. Theorem 2 treats three equal parts.
+  - title: "On the Fon-der-Flaass interpretation of extremal examples for Turán's (3,4)-problem"
+    authors: ["Alexander A. Razborov"]
+    id: "https://arxiv.org/abs/1008.4707"
+    type: paper
+    relationship: background
+    location: "Footnote 1, Conjecture 2, Theorems 2.2 and 2.3."
+    note: "Asymptotic formulation and earlier density estimates for the same construction."
+  - title: "The minimum asymptotic edge density of Fon-der-Flaass (3,4)-graphs is 4/9: settling a 1988 problem"
+    authors: ["Flynn Bettens"]
+    id: "https://zenodo.org/records/24508905"
+    type: paper
+    relationship: background
+    location: "November 2026 preprint and accompanying Lean archive, FdF.Bridge.fdf_conjecture."
+    note: "Earlier asymptotic solution on the full admissible class. No theorem or certificate from that proof is an input here."
+related_formalizations:
+  - id: "https://github.com/u5n/fon-der-flaass-conjecture/tree/0e6bb49e74f890a1c7eb84634c726508e9dc8714"
+    relationship: adapts
+    note: >-
+      Direct parent of this self-contained port. The 106 modules imported
+      transitively by the all-order entry point, including that entry point,
+      are included here with module visibility changes. The nine statements
+      are restated in their own namespace and proved in Solution.lean.
+  - id: "https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/7016e4f6e87b24c65607ad431047f56bdaade7a1/lean/Conjectures/TuranHypergraphs"
+    relationship: builds-on
+    note: >-
+      The author's earlier divisible-order development under the account
+      u5n. The parent project preserves 75 files. The all-order proof
+      imports 50 of those modules and uses a different final argument.
+  - id: "https://zenodo.org/records/24508905"
+    relationship: other
+    note: "Bettens's Lean archive uses a flag algebra argument for the limiting density. It is cited for comparison."
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex and Antigravity"
+      models: ["gpt-6.3-astra", "gemini 4 neon"]
+      tool_setup: >-
+        The parent project's CREDITS.md records these systems for mathematical
+        exploration, Lean proof development, adversarial checks and writing.
+        The attribution covers the development collectively. A per-lemma
+        history of models is unavailable.
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        Ported Lean sources to the module system, restated the results,
+        wrote the connecting proofs, prepared metadata and checked compilation,
+        logical dependencies and rendering.
+  notes: >-
+    Haozun Huang directed the project, specified the mathematical and verification
+    goals and maintains the source. AI assistance included substantive mathematics
+    and proof writing. Only the human author is listed as responsible.
+review:
+  status: unchecked
+  notes: >-
+    Automated checks and the earlier AI-assisted audit described in the parent
+    repository. No independent human peer review of this submission is claimed.
+fidelity:
+  divergences: >-
+    F is the complement of the covering system H. Counts use twice the maximum
+    of F to avoid fractions. The density target selects the epsilon consequence.
+    The structural conclusion requires a complete multipartite shadow.
+status:
+  scope: "Exact finite counts, balanced attainment, four-set coverage, density, nonuniqueness, and sharp two-move balancing within the stated class."
+  known_gaps:
+    - "No claim about arbitrary (3,4)-graphs outside this construction."
+    - "No general classification of extremizers with nonmultipartite shadows."
+    - "The wider manuscript contains additional results outside this Comparator selection."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: FDFRecord.exact_counts
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: FDFRecord.cyclic_attainment
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: FDFRecord.covers_four
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: FDFRecord.density
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: FDFRecord.distinct_orientations
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: FDFRecord.distinct_triples
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: FDFRecord.move_preserves
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: FDFRecord.balance_in_two
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: FDFRecord.two_needed
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
